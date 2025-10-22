@@ -1,6 +1,6 @@
 # Raft Consensus Algorithm Implementation
 
-A complete implementation of the Raft distributed consensus algorithm in Go, built for educational purposes (mostly for myself) 
+A complete implementation of the Raft distributed consensus algorithm in Go, built for educational purposes 
 and 
 practical 
 understanding of how distributed consensus works in real systems.
@@ -44,24 +44,14 @@ Raft is a consensus algorithm designed to be more understandable than Paxos whil
 ### Installation
 
 ```bash
-git clone github.com/srivastavcodes/raft-consensus-algo-impl
-cd raft-consensus-algo-impl
-go build ./...
+  git clone github.com/srivastavcodes/raft-consensus-algo-impl
+  cd raft-consensus-algo-impl
+  go build ./...
 ```
 
 ### Running the Implementation
 
 The implementation uses Go's `net/rpc` for inter-server communication. Each part can be tested independently using the provided test suite.
-
-### Example Test Run
-
-![raft-leader-election](example-1.png)
-
-*Demonstration of the core functionality of **Raft's** leader election*
-
-![basic-put/get-operations](example-2.png)
-
-*storing and retrieving data in a 3-node Raft cluster*
 
 ### Key/Value Database Example
 
@@ -79,11 +69,11 @@ Clients connect to any server in the cluster, and the system automatically handl
 The implementation includes comprehensive tests for each component:
 
 ```bash
-# Run tests on each component at once
-go test           # Test the entire system
+  # Run tests on each component at once
+  go test           # Test the entire system
 
-# Test specific components
-go test raft/     # Core Raft algorithm tests
+  # Test specific components
+  go test raft/     # Core Raft algorithm tests
 ```
 ## References
 
