@@ -1,13 +1,15 @@
 # Raft Consensus Algorithm Implementation
 
-A complete implementation of the Raft distributed consensus algorithm in Go, built for educational purposes 
-and 
-practical 
+A complete implementation of the Raft distributed consensus algorithm in Go, built for educational purposes
+and
+practical
 understanding of how distributed consensus works in real systems.
 
 ## Overview
 
-Raft is a consensus algorithm designed to be more understandable than Paxos while providing the same consistency guarantees. This implementation demonstrates how to build a replicated state machine that can tolerate server crashes and network partitions while maintaining strong consistency across all nodes.
+Raft is a consensus algorithm designed to be more understandable than Paxos while providing the same consistency guarantees. This
+implementation demonstrates how to build a replicated state machine that can tolerate server crashes and network partitions while
+maintaining strong consistency across all nodes.
 
 ## Features
 
@@ -21,16 +23,19 @@ Raft is a consensus algorithm designed to be more understandable than Paxos whil
 ## Implementation Structure
 
 ### Core Components
+
 - **Consensus Module**: The heart of the Raft algorithm handling elections, log replication, and safety
 - **Persistent Log**: Commands are stored persistently before being applied to the state machine
 - **State Machine**: The actual service (e.g., key/value store) that processes committed commands
 
 ### Server States
+
 - **Follower**: Default state, responds to RPCs from candidates and leaders
-- **Candidate**: Attempts to become leader during election periods  
+- **Candidate**: Attempts to become leader during election periods
 - **Leader**: Handles client requests and replicates log entries to followers
 
 ### Core RPCs
+
 - **RequestVote**: Used during leader election to gather votes
 - **AppendEntries**: Used for log replication and leader heartbeats
 
@@ -51,7 +56,8 @@ Raft is a consensus algorithm designed to be more understandable than Paxos whil
 
 ### Running the Implementation
 
-The implementation uses Go's `net/rpc` for inter-server communication. Each part can be tested independently using the provided test suite.
+The implementation uses Go's `net/rpc` for inter-server communication. Each part can be tested independently using the provided test
+suite.
 
 ### Key/Value Database Example
 
@@ -75,13 +81,13 @@ The implementation includes comprehensive tests for each component:
   # Test specific components
   go test raft/     # Core Raft algorithm tests
 ```
+
 ## References
 
-- [Raft Paper](https://raft.github.io/raft.pdf) - "In Search of an Understandable Consensus Algorithm" by Diego Ongaro and John 
+- [Raft Paper](https://raft.github.io/raft.pdf) - "In Search of an Understandable Consensus Algorithm" by Diego Ongaro and John
   Ousterhout.
 - [Raft Website](https://raft.github.io/) - Interactive visualizations and additional resources.
 - [The Green Place](https://eli.thegreenplace.net/) - Comprehensive guide to building the Raft algorithm.
-- [Diego Ongaro's PhD Dissertation](https://github.com/ongardie/dissertation) - Comprehensive treatment of Raft.
 
 ## License
 
